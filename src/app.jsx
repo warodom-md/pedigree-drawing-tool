@@ -1180,6 +1180,7 @@ function Drop({ k, menu, setMenu, button, wideBox, children, follow }) {
     </span>
   );
 }
+const CREDIT = <p data-credit className="px-2.5 pt-1.5 text-[11px] font-semibold text-slate-500">Made by Warodom Phaenthong, M.D.</p>; // at the end of the File menu
 const DOT = 'absolute -top-1 -right-1.5 w-2 h-2 rounded-full bg-orange-500';
 const MenuItem = ({ ic, icon, on, hint, children, ...rest }) => <button className="w-full min-h-[34px] px-2.5 py-1 rounded-md flex items-center gap-2.5 text-left text-xs font-semibold text-slate-700 hover:bg-slate-100" aria-pressed={on} {...rest}>{icon || (on === undefined ? <Icon d={ic || ''} className="w-4 h-4 shrink-0" /> : <Icon d={on ? I.check : ''} className="w-4 h-4 shrink-0" />)}<span className="flex-1 min-w-0">{children}</span>{hint && <span className="text-[11px] text-slate-500">{hint}</span>}</button>;
 // Buttons of the ribbon: large ones with the name underneath, and small ones stacked three high
@@ -2140,6 +2141,7 @@ function App() {
         {wide && !full && <nav data-tabs aria-label={t.menu} className="flex items-center gap-0.5 px-2 pt-1">
           <Drop k="file" menu={menu} setMenu={setMenu} button={(b) => <button data-menu-bar="file" className={`h-8 px-3 rounded-md text-[13px] font-semibold text-slate-700 ${menu === 'file' ? 'bg-white' : 'hover:bg-slate-50'}`} {...b}>{t.mFile}</button>}>
             {fileMenu.map(([key, ic, text, go, x], i) => (key ? <MenuItem key={key} data-menu-item={key} ic={ic} {...x} onClick={() => { setMenu(''); go(); }}>{text}</MenuItem> : <div key={i} className="my-1 border-t border-slate-200" />))}
+            {CREDIT}
           </Drop>
           <div role="tablist" aria-label={t.title} className="flex items-center gap-0.5" onKeyDown={(e) => { const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!n) return; e.preventDefault(); e.stopPropagation(); const k = RIB_TABS[(RIB_TABS.indexOf(rib) + n + RIB_TABS.length) % RIB_TABS.length]; setMenu(''); setRib(k); e.currentTarget.querySelector(`[data-menu-bar=${k}]`).focus(); }}>
             {RIB_TABS.map((k) => { const on = rib === k && (!folded || peek); return <button key={k} role="tab" data-menu-bar={k} aria-selected={rib === k} aria-controls="ribbon" tabIndex={rib === k ? 0 : -1} onClick={() => toTab(k)} onDoubleClick={setFold} className={`relative h-8 px-3 rounded-md text-[13px] font-semibold ${on ? 'text-indigo-700' : 'text-slate-700 hover:bg-slate-50'}`}>{t['m' + k[0].toUpperCase() + k.slice(1)]}{k === 'review' && met > 0 && <span data-met-tab className="ml-1.5 inline-flex min-w-[16px] h-4 px-1 rounded-full bg-indigo-600 text-white text-[10px] font-bold items-center justify-center align-middle">{met}</span>}{on && <i className="absolute left-3 right-3 bottom-0 h-0.5 rounded bg-indigo-600" />}</button>; })}
@@ -2177,7 +2179,7 @@ function App() {
             {tool('menu', I.menu, () => setMenu(menu ? '' : 'phone'), { 'aria-expanded': !!menu, 'aria-haspopup': 'true' })}
             {unsaved && <span className="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-orange-500 pointer-events-none" />}
             {menu && <div data-menu className={`menu absolute left-0 ${top ? 'top-full mt-2' : 'bottom-full mb-2'} z-30 w-[calc(100vw-24px)] max-w-md max-h-[calc(var(--view,100vh)-140px)] overflow-y-auto p-3 space-y-3 rounded-xl border border-slate-200 bg-white shadow-sm`}>{phone.map(([head, list]) => (
-              <div key={head} role="group" aria-label={head}><p className="px-1 pb-1 text-[11px] font-bold text-slate-500">{head}</p><div className="grid grid-cols-2 gap-1.5">{list.map((k) => files.find((f) => f[0] === k)).map(([k, ic, go]) => <button key={k} data-menu-item={k} onClick={() => { setMenu(''); go(); }} className="min-h-[44px] px-3 rounded-lg border border-slate-200 flex items-center gap-2.5 text-left text-[13px] font-semibold leading-tight text-slate-700 hover:bg-slate-50"><Icon d={ic} className="w-4 h-4 shrink-0" />{t[k]}</button>)}</div></div>))}</div>}
+              <div key={head} role="group" aria-label={head}><p className="px-1 pb-1 text-[11px] font-bold text-slate-500">{head}</p><div className="grid grid-cols-2 gap-1.5">{list.map((k) => files.find((f) => f[0] === k)).map(([k, ic, go]) => <button key={k} data-menu-item={k} onClick={() => { setMenu(''); go(); }} className="min-h-[44px] px-3 rounded-lg border border-slate-200 flex items-center gap-2.5 text-left text-[13px] font-semibold leading-tight text-slate-700 hover:bg-slate-50"><Icon d={ic} className="w-4 h-4 shrink-0" />{t[k]}</button>)}</div>{head === t.mFile && CREDIT}</div>))}</div>}
           </span>
           {files.slice(0, 3).map(([k, ic, go]) => tool(k, ic, go, { wide: true }))}
           <span className="flex-1 md:flex-none min-w-0">{tool('household', I.home, () => editHome(null))}</span>
