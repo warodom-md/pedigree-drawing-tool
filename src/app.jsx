@@ -48,7 +48,8 @@ const I = {
 /* ---------- Update log ---------- */
 // Newest first, one entry a day. The first number is the version shown in the Help tab and, on a phone, in the menu
 const LOG = [
-  { v: '1.2.1', date: '2026-12-25', en: ['Version number and update log added, in the Help tab. On a phone they are in the menu.'], th: ['เพิ่มเลขเวอร์ชันและประวัติการอัปเดตในแท็บวิธีใช้ บนโทรศัพท์อยู่ในเมนู'] },
+  {v:"1.2.2",date:"2027-01-01",en:["The title header now has a soft colour for the app’s topic."],th:["หัวข้อแอปมีพื้นสีอ่อนตามหมวดของแอปแล้ว"]},
+{ v: '1.2.1', date: '2026-12-25', en: ['Version number and update log added, in the Help tab. On a phone they are in the menu.'], th: ['เพิ่มเลขเวอร์ชันและประวัติการอัปเดตในแท็บวิธีใช้ บนโทรศัพท์อยู่ในเมนู'] },
   { v: '1.2.0', date: '2026-12-24', en: ['Symbols checked against the NSGC standard (2022, corrected 2025).', 'Each condition has its own line pattern for carriers.', 'A symbol can stand for several people of unknown number (n).', 'P is shown only when the patient is affected. A well person who asks for advice has the arrow alone.'],
     th: ['ตรวจสอบสัญลักษณ์กับมาตรฐาน NSGC (2022 แก้ไข 2025)', 'พาหะของแต่ละโรคมีลายเส้นต่างกัน', 'หนึ่งสัญลักษณ์แทนหลายคนที่ไม่ทราบจำนวนได้ (n)', 'แสดง P เฉพาะเมื่อผู้ป่วยเป็นโรค ผู้ที่ไม่ป่วยแต่มาขอคำปรึกษามีเฉพาะลูกศร'] },
   { v: '1.1.0', date: '2026-12-23', en: ['Family templates, inheritance pattern check, chance for the next child and family timeline.', 'Thalassaemia couple risk, family assessment and ecomap.', 'Examples, practice mode, sticky notes and a guided tour.'],
